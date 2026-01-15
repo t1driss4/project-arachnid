@@ -1,26 +1,45 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  background-color: #050505;
+  color: #ededed;
+  overflow-x: hidden; /* Empêche le scroll horizontal pendant les anims */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Scrollbar personnalisée Spider-Red */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+::-webkit-scrollbar-thumb {
+  background: #ff003c;
+  border-radius: 0px; /* Carré, style brut */
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #fff;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Classe utilitaire pour l'effet de trame (halftone) */
+.bg-halftone {
+  background-image: radial-gradient(circle, #222 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Effet de sélection de texte */
+::selection {
+  background-color: #ff003c;
+  color: #fff;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body {
+    cursor: none;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  a, button, input, textarea {
+    cursor: none; /* Force le curseur caché même sur les liens */
+  }
 }
